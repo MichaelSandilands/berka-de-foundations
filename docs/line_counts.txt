@@ -1,0 +1,10 @@
+    4501 data/raw/account.asc
+     893 data/raw/card.asc
+    5370 data/raw/client.asc
+    5370 data/raw/disp.asc
+      78 data/raw/district.asc
+     683 data/raw/loan.asc
+    6472 data/raw/order.asc
+ 1056321 data/raw/trans.asc
+ 1079688 total
+Counted on Fri 27 Nov 16:01:32 GMT 2026
