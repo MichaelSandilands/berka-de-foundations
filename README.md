@@ -15,5 +15,6 @@ it and how to check it against the published checksums.
     uv run main.py
 
 This builds `data/berka.duckdb` from the raw files: a raw layer (`raw_` tables,
-exactly as received) and a clean layer (`account`, `trans`). The database file is
+exactly as received) and a clean layer (`account`, `card`, `client`, `disp`,
+`district`, `loan`, `permanent_order` and `trans`). The database file is
 not in Git; rebuild it at any time.
