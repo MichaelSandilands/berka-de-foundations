@@ -4,3 +4,12 @@ data/raw/*
 
 # Secrets and local settings
 .env
+
+# Python and uv
+.venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
