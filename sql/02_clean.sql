@@ -32,14 +32,3 @@ SELECT
     bank AS partner_bank,
     account AS partner_account
 FROM raw_trans;
-
-DESCRIBE trans;
-
-SELECT COUNT(*) AS rows_without_direction
-FROM trans
-WHERE direction IS NULL;
-
-SELECT
-    SUM(CAST(amount AS DOUBLE)) AS total_as_double,
-    SUM(amount) AS total_as_decimal
-FROM trans;
