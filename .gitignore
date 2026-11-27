@@ -16,3 +16,8 @@ __pycache__/
 
 # Temporary copies some editors make of notebooks
 lab/*.md
+
+# Local databases
+*.duckdb
+*.duckdb.wal
+
