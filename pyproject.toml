@@ -1,0 +1,15 @@
+[project]
+name = "berka-de-foundations"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "jupyterlab>=4.6.6",
+    "nbstripout>=0.9.2",
+]
