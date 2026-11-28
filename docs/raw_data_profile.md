@@ -26,3 +26,5 @@ Checksum manifest: data/raw.sha256
   data. Compare balances at the end of each day, not row by row.
 - **disp: no client has more than one account**, although the dataset description
   allows it. SQL still joins through `disp`, so it would cope if one did.
+- **trans: tolerance agreed for the balance gap.** `tests/07_balance_reconciliation.sql`
+  fails if any account's gap is more than 3.00. It runs with every build (Lab 06).
