@@ -1,7 +1,15 @@
 -- Clean layer: proper types and plain-English codes.
--- Lab 03 cleans account and trans. Later labs clean the other tables.
+-- Each table's schema is declared first, with constraints, then filled.
 
-CREATE OR REPLACE TABLE account AS
+CREATE OR REPLACE TABLE account (
+    account_id INTEGER PRIMARY KEY,
+    district_id INTEGER NOT NULL,
+    statement_frequency VARCHAR NOT NULL
+    CHECK (statement_frequency IN ('monthly', 'weekly', 'after transaction')),
+    opened_on DATE NOT NULL
+);
+
+INSERT INTO account (account_id, district_id, statement_frequency, opened_on)
 SELECT
     CAST(account_id AS INTEGER) AS account_id,
     CAST(district_id AS INTEGER) AS district_id,
@@ -13,7 +21,23 @@ SELECT
     CAST(STRPTIME(date, '%y%m%d') AS DATE) AS opened_on
 FROM raw_account;
 
-CREATE OR REPLACE TABLE trans AS
+CREATE OR REPLACE TABLE trans (
+    trans_id INTEGER PRIMARY KEY,
+    account_id INTEGER NOT NULL,
+    trans_date DATE NOT NULL,
+    direction VARCHAR NOT NULL CHECK (direction IN ('credit', 'debit')),
+    operation VARCHAR,
+    amount DECIMAL(15, 2) NOT NULL CHECK (amount >= 0),
+    balance_after DECIMAL(15, 2) NOT NULL,
+    k_symbol VARCHAR,
+    partner_bank VARCHAR,
+    partner_account VARCHAR
+);
+
+INSERT INTO trans (
+    trans_id, account_id, trans_date, direction, operation,
+    amount, balance_after, k_symbol, partner_bank, partner_account
+)
 SELECT
     CAST(trans_id AS INTEGER) AS trans_id,
     CAST(account_id AS INTEGER) AS account_id,
