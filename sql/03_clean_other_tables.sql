@@ -3,16 +3,16 @@
 
 CREATE OR REPLACE TABLE district AS
 SELECT
-    CAST(A1 AS INTEGER) AS district_id,
-    A2 AS district_name,
-    A3 AS region,
-    CAST(A4 AS INTEGER) AS inhabitants,
-    CAST(A11 AS INTEGER) AS average_salary,
+    CAST(a1 AS INTEGER) AS district_id,
+    a2 AS district_name,
+    a3 AS region,
+    CAST(a4 AS INTEGER) AS inhabitants,
+    CAST(a11 AS INTEGER) AS average_salary,
     -- Jesenik has '?' for its 1995 figures: unknown, so NULL.
-    CAST(NULLIF(A12, '?') AS DECIMAL(5, 2)) AS unemployment_rate_95,
-    CAST(A13 AS DECIMAL(5, 2)) AS unemployment_rate_96,
-    CAST(NULLIF(A15, '?') AS INTEGER) AS crimes_95,
-    CAST(A16 AS INTEGER) AS crimes_96
+    CAST(NULLIF(a12, '?') AS DECIMAL(5, 2)) AS unemployment_rate_95,
+    CAST(a13 AS DECIMAL(5, 2)) AS unemployment_rate_96,
+    CAST(NULLIF(a15, '?') AS INTEGER) AS crimes_95,
+    CAST(a16 AS INTEGER) AS crimes_96
 FROM raw_district;
 
 CREATE OR REPLACE TABLE client AS
@@ -20,18 +20,19 @@ CREATE OR REPLACE TABLE client AS
 WITH parts AS (
     SELECT
         CAST(client_id AS INTEGER) AS client_id,
-        1900 + CAST(substr(birth_number, 1, 2) AS INTEGER) AS birth_year,
+        1900 + CAST(SUBSTR(birth_number, 1, 2) AS INTEGER) AS birth_year,
         -- For women, 50 is added to the month.
-        CAST(substr(birth_number, 3, 2) AS INTEGER) AS coded_month,
-        CAST(substr(birth_number, 5, 2) AS INTEGER) AS birth_day,
+        CAST(SUBSTR(birth_number, 3, 2) AS INTEGER) AS coded_month,
+        CAST(SUBSTR(birth_number, 5, 2) AS INTEGER) AS birth_day,
         CAST(district_id AS INTEGER) AS district_id
     FROM raw_client
 )
+
 -- Step 2: decode the parts.
 SELECT
     client_id,
     CASE WHEN coded_month > 50 THEN 'female' ELSE 'male' END AS gender,
-    make_date(
+    MAKE_DATE(
         birth_year,
         CASE WHEN coded_month > 50 THEN coded_month - 50 ELSE coded_month END,
         birth_day
@@ -54,7 +55,7 @@ CREATE OR REPLACE TABLE loan AS
 SELECT
     CAST(loan_id AS INTEGER) AS loan_id,
     CAST(account_id AS INTEGER) AS account_id,
-    CAST(strptime(date, '%y%m%d') AS DATE) AS granted_on,
+    CAST(STRPTIME(date, '%y%m%d') AS DATE) AS granted_on,
     CAST(amount AS DECIMAL(15, 2)) AS amount,
     CAST(duration AS INTEGER) AS duration_months,
     CAST(payments AS DECIMAL(15, 2)) AS monthly_payment,
@@ -72,7 +73,7 @@ SELECT
     CAST(disp_id AS INTEGER) AS disp_id,
     type AS card_type,
     -- Unlike the other files, issued includes a time, always 00:00:00.
-    CAST(strptime(issued, '%y%m%d %H:%M:%S') AS DATE) AS issued_on
+    CAST(STRPTIME(issued, '%y%m%d %H:%M:%S') AS DATE) AS issued_on
 FROM raw_card;
 
 -- Named permanent_order, because ORDER is a reserved word in SQL.
