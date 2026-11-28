@@ -16,24 +16,28 @@ SELECT
 FROM raw_district;
 
 CREATE OR REPLACE TABLE client AS
+-- Step 1: split birth_number into its parts, once.
+WITH parts AS (
+    SELECT
+        CAST(client_id AS INTEGER) AS client_id,
+        1900 + CAST(substr(birth_number, 1, 2) AS INTEGER) AS birth_year,
+        -- For women, 50 is added to the month.
+        CAST(substr(birth_number, 3, 2) AS INTEGER) AS coded_month,
+        CAST(substr(birth_number, 5, 2) AS INTEGER) AS birth_day,
+        CAST(district_id AS INTEGER) AS district_id
+    FROM raw_client
+)
+-- Step 2: decode the parts.
 SELECT
-    CAST(client_id AS INTEGER) AS client_id,
-    -- birth_number is YYMMDD for men, and YYMMDD with 50 added to the month for women.
-    CASE
-        WHEN CAST(substr(birth_number, 3, 2) AS INTEGER) > 50 THEN 'female'
-        ELSE 'male'
-    END AS gender,
+    client_id,
+    CASE WHEN coded_month > 50 THEN 'female' ELSE 'male' END AS gender,
     make_date(
-        1900 + CAST(substr(birth_number, 1, 2) AS INTEGER),
-        CASE
-            WHEN CAST(substr(birth_number, 3, 2) AS INTEGER) > 50
-                THEN CAST(substr(birth_number, 3, 2) AS INTEGER) - 50
-            ELSE CAST(substr(birth_number, 3, 2) AS INTEGER)
-        END,
-        CAST(substr(birth_number, 5, 2) AS INTEGER)
+        birth_year,
+        CASE WHEN coded_month > 50 THEN coded_month - 50 ELSE coded_month END,
+        birth_day
     ) AS birth_date,
-    CAST(district_id AS INTEGER) AS district_id
-FROM raw_client;
+    district_id
+FROM parts;
 
 CREATE OR REPLACE TABLE disp AS
 SELECT
