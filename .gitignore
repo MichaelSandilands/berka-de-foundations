@@ -21,3 +21,6 @@ lab/*.md
 *.duckdb
 *.duckdb.wal
 
+
+# Generated data files
+*.parquet
