@@ -54,3 +54,19 @@ ANALYZE trans;
 
 EXPLAIN ANALYZE
 SELECT * FROM trans WHERE account_id = 576;
+
+EXPLAIN ANALYZE
+SELECT * FROM trans WHERE trans_id = 3530482;
+
+COPY trans TO 'data/trans.parquet' (FORMAT parquet);
+
+SELECT SUM(amount) AS total FROM read_parquet('data/trans.parquet');
+
+EXPLAIN ANALYZE
+SELECT SUM(amount) FROM read_csv('data/raw/trans.asc', delim = ';', header = true);
+
+EXPLAIN ANALYZE
+SELECT SUM(amount) FROM read_parquet('data/trans.parquet');
+
+EXPLAIN ANALYZE
+SELECT * FROM read_parquet('data/trans.parquet');
