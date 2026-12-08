@@ -1,0 +1,50 @@
+# Build the database from nothing and run every test, on every pull request
+# and every push to main. This proves the README's instructions work on a
+# clean machine.
+name: Build and test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The job only reads the repository.
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Actions are pinned to a full commit, with the version in a comment, so
+      # a changed tag can never change what runs here.
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Download the raw data
+        run: |
+          git clone --depth 1 https://github.com/jlacko/berka-dataset.git "$RUNNER_TEMP/berka"
+          cp "$RUNNER_TEMP"/berka/*.asc data/raw/
+          curl --fail --silent --show-error --location \
+            --output "$RUNNER_TEMP/bank-marketing.zip" \
+            https://archive.ics.uci.edu/static/public/222/bank+marketing.zip
+          unzip -q "$RUNNER_TEMP/bank-marketing.zip" -d "$RUNNER_TEMP/bank-marketing"
+          unzip -q "$RUNNER_TEMP/bank-marketing/bank-additional.zip" -d "$RUNNER_TEMP/bank-marketing"
+          cp "$RUNNER_TEMP/bank-marketing/bank-additional/bank-additional-full.csv" data/raw/
+
+      - name: Check the raw data against its checksums
+        run: sha256sum -c data/raw.sha256
+
+      - name: Install the locked dependencies
+        run: uv sync --locked
+
+      - name: Lint the SQL
+        run: uv run sqlfluff lint sql tests
+
+      - name: Build the database and run every test
+        run: uv run main.py
