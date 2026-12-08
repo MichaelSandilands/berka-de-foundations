@@ -10,6 +10,40 @@ Needs uv: https://docs.astral.sh/uv/
 The raw Berka data is not in this repository. Lab 01 explains where to download
 it and how to check it against the published checksums.
 
+## Get the raw data
+
+The raw files are not in Git. Put these nine files in `data/raw/`:
+
+1. **Berka (PKDD'99):** the eight `.asc` files from
+   https://github.com/jlacko/berka-dataset.
+2. **Bank Marketing:** download
+   https://archive.ics.uci.edu/static/public/222/bank+marketing.zip, unzip it, unzip
+   `bank-additional.zip` inside it, and copy `bank-additional/bank-additional-full.csv`.
+
+Then check them:
+
+    sha256sum -c data/raw.sha256
+
+Bank Marketing is by Moro, Rita and Cortez (2014), UCI Machine Learning Repository,
+https://doi.org/10.24432/C5K306, licensed CC BY 4.0.
+
+## Get the raw data
+
+The raw files are not in Git. Put these nine files in `data/raw/`:
+
+1. **Berka (PKDD'99):** the eight `.asc` files from
+   https://github.com/jlacko/berka-dataset.
+2. **Bank Marketing:** download
+   https://archive.ics.uci.edu/static/public/222/bank+marketing.zip, unzip it, unzip
+   `bank-additional.zip` inside it, and copy `bank-additional/bank-additional-full.csv`.
+
+Then check them:
+
+    sha256sum -c data/raw.sha256
+
+Bank Marketing is by Moro, Rita and Cortez (2014), UCI Machine Learning Repository,
+https://doi.org/10.24432/C5K306, licensed CC BY 4.0.
+
 ## Build the database
 
     uv run main.py
