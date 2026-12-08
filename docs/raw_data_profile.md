@@ -1,6 +1,6 @@
 # Raw data profile: Berka
 
-Checked on: YYYY-MM-DD
+Checked on: 2026-12-08
 Source: https://github.com/jlacko/berka-dataset
 Checksum manifest: data/raw.sha256
 
