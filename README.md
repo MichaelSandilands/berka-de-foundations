@@ -27,30 +27,13 @@ Then check them:
 Bank Marketing is by Moro, Rita and Cortez (2014), UCI Machine Learning Repository,
 https://doi.org/10.24432/C5K306, licensed CC BY 4.0.
 
-## Get the raw data
-
-The raw files are not in Git. Put these nine files in `data/raw/`:
-
-1. **Berka (PKDD'99):** the eight `.asc` files from
-   https://github.com/jlacko/berka-dataset.
-2. **Bank Marketing:** download
-   https://archive.ics.uci.edu/static/public/222/bank+marketing.zip, unzip it, unzip
-   `bank-additional.zip` inside it, and copy `bank-additional/bank-additional-full.csv`.
-
-Then check them:
-
-    sha256sum -c data/raw.sha256
-
-Bank Marketing is by Moro, Rita and Cortez (2014), UCI Machine Learning Repository,
-https://doi.org/10.24432/C5K306, licensed CC BY 4.0.
-
 ## Build the database
 
     uv run main.py
 
 This builds `data/berka.duckdb` from the raw files: a raw layer (`raw_` tables,
 exactly as received) and a clean layer (`account`, `card`, `client`, `disp`,
-`district`, `loan`, `permanent_order` and `trans`). The database file is
+`district`, `loan`, `permanent_order`, `trans` and `marketing_contact`). The database file is
 not in Git; rebuild it at any time.
 
 ## Test
