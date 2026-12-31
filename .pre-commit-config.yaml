@@ -1,0 +1,15 @@
+# Checks that run on every commit. Each runs a tool already installed on this machine.
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: no secrets in the commit
+        entry: gitleaks git --pre-commit --redact --staged --verbose
+        language: unsupported
+        pass_filenames: false
+      - id: uv-lock
+        name: uv.lock matches pyproject.toml
+        entry: uv lock --check
+        language: unsupported
+        files: ^(pyproject\.toml|uv\.lock)$
+        pass_filenames: false

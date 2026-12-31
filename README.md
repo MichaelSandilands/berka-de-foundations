@@ -140,6 +140,7 @@ learn, while checking every result against the real data, is part of how I work.
 
 ## Data and licences
 
+- **The code** is MIT: see [LICENSE](LICENSE). The data is not covered by it.
 - **Berka:** the Czech bank financial dataset from the PKDD'99 Discovery Challenge,
   taken from https://github.com/jlacko/berka-dataset. See that repository for its
   terms.
